@@ -3,6 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'analytics_storage': 'denied',
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied'
+});
+try {
+  if (localStorage.getItem('cookie_consent') === 'granted') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+  }
+} catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CW0H2QQHXF"></script>
+<script>
+gtag('js', new Date());
+gtag('config', 'G-CW0H2QQHXF');
+</script>
 <meta name="robots" content="index,follow">
 <title>Diamantboring og betonskæring – find lokal entreprenør | diamantboring.dk</title>
 <meta name="description" content="Få tilbud på diamantboring, kerneboring og betonskæring fra lokale betonfirmaer i hele Danmark. diamantboring.dk kommer snart.">
@@ -46,6 +67,13 @@ ul{padding-left:1.2em} li{margin:.3em 0}
 .note{font-size:.9rem;background:#fff;border:1px solid var(--a2);border-radius:10px;padding:12px 16px;margin-top:2em}
 footer{text-align:center;padding:32px 5vw;background:var(--d);color:#fffc;font-size:.9rem}
 @media(max-width:700px){.hero{background:linear-gradient(#1c1c1cee,#1c1c1cee),repeating-linear-gradient(0deg,#f5a30033 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#f5a30033 0 1px,transparent 1px 32px),#1c1c1c;min-height:auto}}
+.ck{position:fixed;z-index:20;left:16px;right:16px;bottom:16px;max-width:440px;margin:0 auto;background:#fff;color:#222;border:1px solid var(--a2);border-left:5px solid var(--a);border-radius:10px;box-shadow:0 8px 24px #0003;padding:14px 16px;font-size:.9rem;line-height:1.5}
+.ck p{margin:0 0 12px}
+.ck .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ck button{font:600 .9rem/1 'Roboto',system-ui,sans-serif;cursor:pointer;border-radius:999px;padding:8px 16px}
+.ck button:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+.ck .yes{background:var(--a);color:var(--d);border:0}
+.ck .no{background:#fff;color:var(--d);border:1px solid var(--a2)}
 </style>
 </head>
 <body>
@@ -76,5 +104,30 @@ footer{text-align:center;padding:32px 5vw;background:var(--d);color:#fffc;font-s
 <p>diamantboring.dk er under opbygning. Vi samler uafhængig, letforståelig og opdateret viden om diamantboring på dansk, så du hurtigt kan finde svar på de spørgsmål, der fylder mest. Snart udvider vi siden med flere guides, uddybende artikler og praktiske råd. Kig forbi igen om lidt.</p>
 </main>
 <footer>© 2026 diamantboring.dk · Kommer snart</footer>
+<div id="ck" class="ck" role="region" aria-label="Cookies" hidden>
+<p>Vi bruger cookies til statistik via Google Analytics. Statistik er slået fra, indtil du vælger.</p>
+<div class="row"><button type="button" class="no" id="ck-no">Afvis</button><button type="button" class="yes" id="ck-yes">Accepter</button></div>
+</div>
+<script>
+(function () {
+  var key = 'cookie_consent';
+  var el = document.getElementById('ck');
+  function read() {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function save(value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+    el.hidden = true;
+  }
+  if (!read()) el.hidden = false;
+  document.getElementById('ck-yes').addEventListener('click', function () {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    save('granted');
+  });
+  document.getElementById('ck-no').addEventListener('click', function () {
+    save('denied');
+  });
+})();
+</script>
 </body>
 </html>
